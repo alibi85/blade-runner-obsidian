@@ -64,5 +64,5 @@ Headings, functions, keywords, types, numbers, constants, operators, and bracket
 </p>
 
 <p align="center">
-  <sub><a href="LICENSE">MIT License</a> &copy; 2026 Jonah Purinton &#x2B29; Based on the <a href="https://github.com/AhmedAbdulrahman/aylin-vscode-theme">Aylin</a> theme.</sub>
+  <sub><a href="LICENSE">MIT License</a> &copy; 2026 Jonah Purinton &#x2B29; Blade Runner is based on the great <a href="https://github.com/AhmedAbdulrahman/aylin-vscode-theme">Aylin</a> theme</sub>
 </p>
