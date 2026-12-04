@@ -36,20 +36,20 @@ Headings, functions, keywords, types, numbers, constants, operators, and bracket
 
 | Scope | No glow / Glow | Hex |
 | --- | :---: | --- |
-| Background | <img src="assets/palette/background.png" alt="Background #141A28" width="198" height="32"/> | `#141A28` |
-| H1 / H2 / Function | <img src="assets/palette/function.png" alt="render() no glow vs glow" width="198" height="32"/> | `#72E7CC` |
-| H3 / Keyword | <img src="assets/palette/keyword.png" alt="return no glow vs glow" width="198" height="32"/> | `#FF83A8` |
-| H5 / Bold | <img src="assets/palette/builtin.png" alt="string no glow vs glow" width="198" height="32"/> | `#FF876D` |
-| H6 / Italic / Number | <img src="assets/palette/number.png" alt="2019 no glow vs glow" width="198" height="32"/> | `#FF5266` |
-| H4 / Type | <img src="assets/palette/type.png" alt="Tyrell no glow vs glow" width="198" height="32"/> | `#FFD088` |
-| Attribute / Built-in / Inline Code | <img src="assets/palette/attribute.png" alt="@inline no glow vs glow" width="198" height="32"/> | `#FEF998` |
-| Operator / Bracket | <img src="assets/palette/operator.png" alt=":= { } no glow vs glow" width="198" height="32"/> | `#55A2FF` |
-| String | <img src="assets/palette/string.png" alt="SELECT string" width="198" height="32"/> | `#FCEEA8` |
-| Property / Field | <img src="assets/palette/property.png" alt=".nexus" width="198" height="32"/> | `#AEE6FC` |
-| Foreground / Body / Var | <img src="assets/palette/foreground.png" alt="deckard" width="198" height="32"/> | `#E8EEF5` |
-| Comment | <img src="assets/palette/comment.png" alt="// note" width="198" height="32"/> | `#606870` |
-| Link Text | <img src="assets/palette/link-text.png" alt="[docs]" width="198" height="32"/> | `#FF6090` |
-| Link URI / Accent | <img src="assets/palette/link-uri.png" alt="tyrell.io no glow vs glow" width="198" height="32"/> | `#20C8B0` |
+| Background | <img src="assets/palette/background.png" alt="Background #141A28" width="198"/> | `#141A28` |
+| H1 / H2 / Function | <img src="assets/palette/function.png" alt="render() no glow vs glow" width="198"/> | `#72E7CC` |
+| H3 / Keyword | <img src="assets/palette/keyword.png" alt="return no glow vs glow" width="198"/> | `#FF83A8` |
+| H5 / Bold | <img src="assets/palette/builtin.png" alt="string no glow vs glow" width="198"/> | `#FF876D` |
+| H6 / Italic / Number | <img src="assets/palette/number.png" alt="2019 no glow vs glow" width="198"/> | `#FF5266` |
+| H4 / Type | <img src="assets/palette/type.png" alt="Tyrell no glow vs glow" width="198"/> | `#FFD088` |
+| Attribute / Built-in / Inline Code | <img src="assets/palette/attribute.png" alt="@inline no glow vs glow" width="198"/> | `#FEF998` |
+| Operator / Bracket | <img src="assets/palette/operator.png" alt=":= { } no glow vs glow" width="198"/> | `#55A2FF` |
+| String | <img src="assets/palette/string.png" alt="SELECT string" width="198"/> | `#FCEEA8` |
+| Property / Field | <img src="assets/palette/property.png" alt=".nexus" width="198"/> | `#AEE6FC` |
+| Foreground / Body / Var | <img src="assets/palette/foreground.png" alt="deckard" width="198"/> | `#E8EEF5` |
+| Comment | <img src="assets/palette/comment.png" alt="// note" width="198"/> | `#606870` |
+| Link Text | <img src="assets/palette/link-text.png" alt="[docs]" width="198"/> | `#FF6090` |
+| Link URI / Accent | <img src="assets/palette/link-uri.png" alt="tyrell.io no glow vs glow" width="198"/> | `#20C8B0` |
 
 &nbsp;
 
@@ -60,7 +60,7 @@ Headings, functions, keywords, types, numbers, constants, operators, and bracket
 &nbsp;
 
 <p align="center">
-  <img src="assets/footer.png" alt="Blade Runner Noir" width="800" height="68"/>
+  <img src="assets/footer.png" alt="Blade Runner Noir" width="800"/>
 </p>
 
 <p align="center">
