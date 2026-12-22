@@ -254,6 +254,21 @@
   --code-tag: var(--br-teal);
   --code-value: var(--br-red);
 
+  /* --- Shiki Highlighter Plugin Variables (when using "Obsidian Theme") --- */
+  --shiki-code-background: var(--br-bg-dark);
+  --shiki-code-normal: var(--br-fg);
+  --shiki-code-comment: var(--br-fg-dim);
+  --shiki-code-function: var(--br-teal);
+  --shiki-code-important: var(--br-yellow);
+  --shiki-code-keyword: var(--br-pink);
+  --shiki-code-property: var(--br-ice);
+  --shiki-code-punctuation: var(--br-fg-muted);
+  --shiki-code-string: var(--br-cream);
+  --shiki-code-value: var(--br-red);
+  --shiki-code-block-border-color: var(--br-border-subtle);
+  --shiki-code-block-border-width: 1px;
+  --shiki-code-block-border-radius: 6px;
+
   /* --- Blockquotes --- */
   --blockquote-background-color: var(--br-bg-elevated);
   --blockquote-border-color: var(--br-accent);
@@ -697,7 +712,6 @@
 
 .theme-dark pre code .token.operator,
 .theme-dark pre code .token.entity,
-.theme-dark pre code .token.punctuation.brace,
 .theme-dark pre code .hljs-operator {
   color: var(--br-blue);
 }
@@ -705,6 +719,42 @@
 .theme-dark pre code .token.punctuation,
 .theme-dark pre code .hljs-punctuation {
   color: var(--br-fg-muted);
+}
+
+/* Built-in primitive types in Prism TypeScript / Go (#FF876D coral, matching canonical type.builtin) */
+.theme-dark pre code.language-ts .token.builtin,
+.theme-dark pre code.language-typescript .token.builtin,
+.theme-dark pre code.language-tsx .token.builtin,
+.theme-dark pre code.language-go .token.builtin {
+  color: var(--br-coral);
+}
+
+/* JSON, YAML & TOML keys (#72E7CC teal, overriding Prism's .atrule/.property fallback) */
+.theme-dark pre code .token.key,
+.theme-dark pre code.language-json .token.property,
+.theme-dark pre code.language-jsonc .token.property,
+.theme-dark pre code.language-json5 .token.property {
+  color: var(--br-teal);
+}
+
+/* Python / TypeScript decorators & annotations (italic #FEF998 yellow, overriding .punctuation/.function) */
+.theme-dark pre code .token.decorator,
+.theme-dark pre code .token.annotation,
+.theme-dark pre code .token.decorator .token.at,
+.theme-dark pre code .token.decorator .token.function {
+  color: var(--br-yellow);
+  font-style: italic;
+}
+
+/* CSS class & pseudo selectors (matching canonical selector.class / selector.pseudo) */
+.theme-dark pre code .token.selector .token.class {
+  color: var(--br-gold);
+}
+
+.theme-dark pre code .token.selector .token.pseudo-class,
+.theme-dark pre code .token.selector .token.pseudo-element {
+  color: var(--br-yellow);
+  font-style: italic;
 }
 
 .theme-dark pre code .token.variable,
@@ -738,8 +788,20 @@
 
 /* Surface-matched sharpening moat overrides */
 .theme-dark .markdown-rendered pre,
-.theme-dark .cm-s-obsidian .HyperMD-codeblock {
+.theme-dark .cm-s-obsidian .HyperMD-codeblock,
+.theme-dark div.expressive-code {
   --br-moat: #101520;
+}
+
+.theme-dark div.expressive-code {
+  --ec-codeBg: var(--br-bg-dark);
+  --ec-brdCol: var(--br-border-subtle);
+  --ec-brdRad: 6px;
+}
+
+.theme-dark div.expressive-code .frame pre {
+  background-color: var(--br-bg-dark);
+  border-color: var(--br-border-subtle);
 }
 
 .theme-dark .markdown-rendered :not(pre) > code,
@@ -823,7 +885,7 @@
 
 /* --- Glowing Code Syntax Tokens (CodeMirror 6 + Prism.js + hljs) --- */
 
-/* Teal (Tier 5 - Widest): functions, methods, defs, tags */
+/* Teal (Tier 5 - Widest): functions, methods, defs, tags, JSON/YAML/TOML keys */
 .theme-dark .cm-s-obsidian span.cm-def,
 .theme-dark .cm-s-obsidian span.cm-tag,
 .theme-dark .cm-s-obsidian span.cm-qualifier,
@@ -831,6 +893,11 @@
 .theme-dark pre code .token.function-name,
 .theme-dark pre code .token.tag,
 .theme-dark pre code .token.selector,
+.theme-dark pre code .token.key,
+.theme-dark pre code .token.key.atrule,
+.theme-dark pre code.language-json .token.property,
+.theme-dark pre code.language-jsonc .token.property,
+.theme-dark pre code.language-json5 .token.property,
 .theme-dark pre code .hljs-title,
 .theme-dark pre code .hljs-title\.function_,
 .theme-dark pre code .hljs-selector-tag {
@@ -846,7 +913,7 @@
 .theme-dark .cm-s-obsidian span.cm-keyword,
 .theme-dark .cm-s-obsidian span.cm-meta,
 .theme-dark pre code .token.keyword,
-.theme-dark pre code .token.atrule,
+.theme-dark pre code .token.atrule:not(.key),
 .theme-dark pre code .token.important,
 .theme-dark pre code .hljs-keyword,
 .theme-dark pre code .hljs-meta {
@@ -856,6 +923,19 @@
     0 0 0.15em var(--br-moat),
     0 0 0.15em var(--br-moat),
     var(--br-glow-pink-outer);
+}
+
+/* Coral (Tier 4 - Strong): built-in primitive types */
+.theme-dark pre code.language-ts .token.builtin,
+.theme-dark pre code.language-typescript .token.builtin,
+.theme-dark pre code.language-tsx .token.builtin,
+.theme-dark pre code.language-go .token.builtin {
+  text-shadow:
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    var(--br-glow-coral-outer);
 }
 
 /* Red (Tier 4 - Strong): numeric literals */
@@ -890,12 +970,13 @@
     var(--br-glow-yellow-strong-outer);
 }
 
-/* Gold (Tier 3 - Balanced): types, classes, interfaces, namespaces */
+/* Gold (Tier 3 - Balanced): types, classes, interfaces, namespaces, CSS classes */
 .theme-dark .cm-s-obsidian span.cm-type,
 .theme-dark .cm-s-obsidian span.cm-variable-3,
 .theme-dark pre code .token.class-name,
 .theme-dark pre code .token.namespace,
 .theme-dark pre code .token.maybe-class-name,
+.theme-dark pre code .token.selector .token.class,
 .theme-dark pre code .hljs-type,
 .theme-dark pre code .hljs-title\.class_ {
   text-shadow:
@@ -906,11 +987,17 @@
     var(--br-glow-gold-outer);
 }
 
-/* Yellow (Tier 2 - Subtle): italic attributes, decorators, inline code */
+/* Yellow (Tier 2 - Subtle): italic attributes, decorators, pseudo-selectors, inline code */
 .theme-dark .cm-s-obsidian span.cm-attribute,
 .theme-dark .markdown-rendered :not(pre) > code,
 .theme-dark .cm-s-obsidian span.cm-inline-code:not(.cm-formatting),
 .theme-dark pre code .token.attr-name,
+.theme-dark pre code .token.decorator,
+.theme-dark pre code .token.annotation,
+.theme-dark pre code .token.decorator .token.at,
+.theme-dark pre code .token.decorator .token.function,
+.theme-dark pre code .token.selector .token.pseudo-class,
+.theme-dark pre code .token.selector .token.pseudo-element,
 .theme-dark pre code .hljs-attr {
   text-shadow:
     0 0 0.145em var(--br-moat),
@@ -924,7 +1011,6 @@
 .theme-dark .cm-s-obsidian span.cm-operator,
 .theme-dark .cm-s-obsidian span.cm-bracket,
 .theme-dark pre code .token.operator,
-.theme-dark pre code .token.punctuation.brace,
 .theme-dark pre code .hljs-operator {
   text-shadow:
     0 0 0.12em var(--br-moat),
@@ -932,8 +1018,153 @@
     var(--br-glow-blue-outer);
 }
 
-/* Explicit zero-glow guard on heading formatting marks (#) */
-.theme-dark .cm-s-obsidian .cm-formatting-header {
+/* Explicit zero-glow guards (heading #, nested HTML attr values & tag brackets) */
+.theme-dark .cm-s-obsidian .cm-formatting-header,
+.theme-dark pre code .token.tag .token.punctuation,
+.theme-dark pre code .token.tag .token.attr-value {
+  text-shadow: none;
+}
+
+/* --- Shiki Highlighter / Expressive Code (5-Tier Glow for Custom & Built-in Themes) --- */
+
+/* Teal (Tier 5 - Widest): #72E7CC */
+.theme-dark div.expressive-code pre code span[style*="--0:#72E7CC" i],
+.theme-dark div.expressive-code pre code span[style*="color:#72E7CC" i],
+.theme-dark div.expressive-code pre code span[style*="color: #72E7CC" i],
+.theme-dark div.expressive-code pre code span[style*="var(--shiki-code-function)"],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color:#72E7CC" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color: #72E7CC" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="var(--shiki-code-function)"] {
+  text-shadow:
+    0 0 0.14em var(--br-moat),
+    0 0 0.14em var(--br-moat),
+    0 0 0.14em var(--br-moat),
+    0 0 0.14em var(--br-moat),
+    var(--br-glow-teal-outer);
+}
+
+/* Pink (Tier 4 - Strong): #FF83A8 */
+.theme-dark div.expressive-code pre code span[style*="--0:#FF83A8" i],
+.theme-dark div.expressive-code pre code span[style*="color:#FF83A8" i],
+.theme-dark div.expressive-code pre code span[style*="color: #FF83A8" i],
+.theme-dark div.expressive-code pre code span[style*="var(--shiki-code-keyword)"],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color:#FF83A8" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color: #FF83A8" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="var(--shiki-code-keyword)"] {
+  text-shadow:
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    var(--br-glow-pink-outer);
+}
+
+/* Coral (Tier 4 - Strong): #FF876D */
+.theme-dark div.expressive-code pre code span[style*="--0:#FF876D" i],
+.theme-dark div.expressive-code pre code span[style*="color:#FF876D" i],
+.theme-dark div.expressive-code pre code span[style*="color: #FF876D" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color:#FF876D" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color: #FF876D" i] {
+  text-shadow:
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    var(--br-glow-coral-outer);
+}
+
+/* Red (Tier 4 - Strong): #FF5266 */
+.theme-dark div.expressive-code pre code span[style*="--0:#FF5266" i],
+.theme-dark div.expressive-code pre code span[style*="color:#FF5266" i],
+.theme-dark div.expressive-code pre code span[style*="color: #FF5266" i],
+.theme-dark div.expressive-code pre code span[style*="var(--shiki-code-value)"],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color:#FF5266" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color: #FF5266" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="var(--shiki-code-value)"] {
+  text-shadow:
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    var(--br-glow-red-outer);
+}
+
+/* Yellow (Tier 4 - Strong): upright #FEF998 */
+.theme-dark div.expressive-code pre code span[style*="--0:#FEF998" i],
+.theme-dark div.expressive-code pre code span[style*="color:#FEF998" i],
+.theme-dark div.expressive-code pre code span[style*="color: #FEF998" i],
+.theme-dark div.expressive-code pre code span[style*="var(--shiki-code-important)"],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color:#FEF998" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color: #FEF998" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="var(--shiki-code-important)"] {
+  text-shadow:
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    var(--br-glow-yellow-strong-outer);
+}
+
+/* Yellow (Tier 2 - Subtle): italic #FEF998 (attributes, decorators, pseudo-selectors) */
+.theme-dark div.expressive-code pre code span[style*="--0:#FEF998" i][style*="italic" i],
+.theme-dark div.expressive-code pre code span.shiki-italic[style*="#FEF998" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span.shiki-italic[style*="color:#FEF998" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span.shiki-italic[style*="color: #FEF998" i] {
+  text-shadow:
+    0 0 0.145em var(--br-moat),
+    0 0 0.145em var(--br-moat),
+    0 0 0.145em var(--br-moat),
+    0 0 0.145em var(--br-moat),
+    var(--br-glow-yellow-outer);
+}
+
+/* Gold (Tier 3 - Balanced): #FFD088 */
+.theme-dark div.expressive-code pre code span[style*="--0:#FFD088" i],
+.theme-dark div.expressive-code pre code span[style*="color:#FFD088" i],
+.theme-dark div.expressive-code pre code span[style*="color: #FFD088" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color:#FFD088" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color: #FFD088" i] {
+  text-shadow:
+    0 0 0.145em var(--br-moat),
+    0 0 0.145em var(--br-moat),
+    0 0 0.145em var(--br-moat),
+    0 0 0.145em var(--br-moat),
+    var(--br-glow-gold-outer);
+}
+
+/* Blue (Tier 1 - Shimmer): #55A2FF */
+.theme-dark div.expressive-code pre code span[style*="--0:#55A2FF" i],
+.theme-dark div.expressive-code pre code span[style*="color:#55A2FF" i],
+.theme-dark div.expressive-code pre code span[style*="color: #55A2FF" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color:#55A2FF" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color: #55A2FF" i] {
+  text-shadow:
+    0 0 0.12em var(--br-moat),
+    0 0 0.12em var(--br-moat),
+    var(--br-glow-blue-outer);
+}
+
+/* Zero-glow guard on Shiki strings, properties, variables & comments (prevents CM5 outer span bleed) */
+.theme-dark div.expressive-code pre code span[style*="--0:#FCEEA8" i],
+.theme-dark div.expressive-code pre code span[style*="--0:#AEE6FC" i],
+.theme-dark div.expressive-code pre code span[style*="--0:#E8EEF5" i],
+.theme-dark div.expressive-code pre code span[style*="--0:#8090A0" i],
+.theme-dark div.expressive-code pre code span[style*="--0:#606870" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color:#FCEEA8" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color: #FCEEA8" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color:#AEE6FC" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color: #AEE6FC" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color:#E8EEF5" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color: #E8EEF5" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color:#8090A0" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color: #8090A0" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color:#606870" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color: #606870" i],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="var(--shiki-code-string)"],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="var(--shiki-code-property)"],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="var(--shiki-code-normal)"],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="var(--shiki-code-comment)"],
+.theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="var(--shiki-code-punctuation)"] {
   text-shadow: none;
 }
 
@@ -1012,5 +1243,78 @@
     --br-glow-h-red-outer:
       0 0 0.64em color(display-p3 1 0.21569 0.27059 / 0.54),
       0 0 0.64em color(display-p3 1 0.21569 0.27059 / 0.44);
+  }
+
+  /* Promote Shiki Highlighter custom Blade Runner JSON hexes to Display P3 */
+  .theme-dark div.expressive-code pre code span[style*="--0:#72E7CC" i],
+  .theme-dark div.expressive-code pre code span[style*="color:#72E7CC" i],
+  .theme-dark div.expressive-code pre code span[style*="color: #72E7CC" i],
+  .theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color:#72E7CC" i],
+  .theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color: #72E7CC" i] {
+    color: var(--br-teal) !important;
+  }
+
+  .theme-dark div.expressive-code pre code span[style*="--0:#FF83A8" i],
+  .theme-dark div.expressive-code pre code span[style*="color:#FF83A8" i],
+  .theme-dark div.expressive-code pre code span[style*="color: #FF83A8" i],
+  .theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color:#FF83A8" i],
+  .theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color: #FF83A8" i] {
+    color: var(--br-pink) !important;
+  }
+
+  .theme-dark div.expressive-code pre code span[style*="--0:#FF876D" i],
+  .theme-dark div.expressive-code pre code span[style*="color:#FF876D" i],
+  .theme-dark div.expressive-code pre code span[style*="color: #FF876D" i],
+  .theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color:#FF876D" i],
+  .theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color: #FF876D" i] {
+    color: var(--br-coral) !important;
+  }
+
+  .theme-dark div.expressive-code pre code span[style*="--0:#FF5266" i],
+  .theme-dark div.expressive-code pre code span[style*="color:#FF5266" i],
+  .theme-dark div.expressive-code pre code span[style*="color: #FF5266" i],
+  .theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color:#FF5266" i],
+  .theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color: #FF5266" i] {
+    color: var(--br-red) !important;
+  }
+
+  .theme-dark div.expressive-code pre code span[style*="--0:#FFD088" i],
+  .theme-dark div.expressive-code pre code span[style*="color:#FFD088" i],
+  .theme-dark div.expressive-code pre code span[style*="color: #FFD088" i],
+  .theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color:#FFD088" i],
+  .theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color: #FFD088" i] {
+    color: var(--br-gold) !important;
+  }
+
+  .theme-dark div.expressive-code pre code span[style*="--0:#FEF998" i],
+  .theme-dark div.expressive-code pre code span[style*="color:#FEF998" i],
+  .theme-dark div.expressive-code pre code span[style*="color: #FEF998" i],
+  .theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color:#FEF998" i],
+  .theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color: #FEF998" i] {
+    color: var(--br-yellow) !important;
+  }
+
+  .theme-dark div.expressive-code pre code span[style*="--0:#55A2FF" i],
+  .theme-dark div.expressive-code pre code span[style*="color:#55A2FF" i],
+  .theme-dark div.expressive-code pre code span[style*="color: #55A2FF" i],
+  .theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color:#55A2FF" i],
+  .theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color: #55A2FF" i] {
+    color: var(--br-blue) !important;
+  }
+
+  .theme-dark div.expressive-code pre code span[style*="--0:#FCEEA8" i],
+  .theme-dark div.expressive-code pre code span[style*="color:#FCEEA8" i],
+  .theme-dark div.expressive-code pre code span[style*="color: #FCEEA8" i],
+  .theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color:#FCEEA8" i],
+  .theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color: #FCEEA8" i] {
+    color: var(--br-cream) !important;
+  }
+
+  .theme-dark div.expressive-code pre code span[style*="--0:#AEE6FC" i],
+  .theme-dark div.expressive-code pre code span[style*="color:#AEE6FC" i],
+  .theme-dark div.expressive-code pre code span[style*="color: #AEE6FC" i],
+  .theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color:#AEE6FC" i],
+  .theme-dark .cm-s-obsidian .HyperMD-codeblock span[style*="color: #AEE6FC" i] {
+    color: var(--br-ice) !important;
   }
 }

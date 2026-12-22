@@ -30,6 +30,10 @@ Headings, functions, keywords, types, numbers, constants, operators, and bracket
 2. Search for **Blade Runner Noir** and click **Install and use**.
 3. Set **Base color scheme** to **Dark**.
 
+### Optional: Identical VS Code / Zed Code Blocks (Shiki Highlighter)
+
+Stock Obsidian uses two different code-block parsers (CodeMirror 5 in Editing view and Prism.js in Reading view), which tag some tokens differently across modes. For identical TextMate highlighting across Editing and Reading views—with full 5-tier Blade Runner P3 neon glow—install the **Shiki Highlighter** community plugin, point its **Custom theme folder** at [`blade-runner-color-theme.json`](https://raw.githubusercontent.com/alibi85/blade-runner-vscode/main/themes/blade-runner-color-theme.json), and select **Blade Runner** as the dark theme.
+
 &nbsp;
 
 ## Syntax Palette
