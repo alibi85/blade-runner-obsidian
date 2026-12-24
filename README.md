@@ -6,7 +6,7 @@ A neon-noir theme with multi-tier selective syntactic glow inspired by *Blade Ru
 
 - Native fluorescence out of the box.
 - Wide-color P3 primaries for incandescent glow on Apple displays.
-- Unified syntax highlighting across Editing view and Reading view.
+- Consistent Blade Runner palette across Editing view, Reading view, and Shiki code blocks.
 
 &nbsp;
 
