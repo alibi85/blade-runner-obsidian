@@ -65,43 +65,41 @@
   /* Surface-matched RGB triplets for Knockout Moat / Surface Moat; overridden on code blocks, inline code, regex, diffs, and active lines. */
   --br-moat-rgb: 20 26 40;
   --br-moat-2x:
-    0 0 0.095em rgb(var(--br-moat-rgb) / 0.85),
-    0 0 0.095em rgb(var(--br-moat-rgb) / 0.85);
+    0 0 0.105em rgb(var(--br-moat-rgb) / 0.90),
+    0 0 0.105em rgb(var(--br-moat-rgb) / 0.90);
   --br-moat-subtle:
-    0 0 0.095em rgb(var(--br-moat-rgb) / 0.80),
-    0 0 0.095em rgb(var(--br-moat-rgb) / 0.80);
+    0 0 0.100em rgb(var(--br-moat-rgb) / 0.85),
+    0 0 0.100em rgb(var(--br-moat-rgb) / 0.85);
   --br-moat-shimmer:
-    0 0 0.085em rgb(var(--br-moat-rgb) / 0.80);
+    0 0 0.085em rgb(var(--br-moat-rgb) / 0.85);
 
   /* Tier 5 (Widest): functions, methods, defs, tags (#72E7CC -> #65FFBC) */
   --br-glow-teal-outer:
-    0 0 0.78em rgb(101 255 188 / 0.59),
-    0 0 0.78em rgb(101 255 188 / 0.59);
+    0 0 0.72em rgb(101 255 188 / 0.95);
   /* Tier 5 (Widest): external URLs / accent links (#20C8B0 -> #1AFFB5) */
   --br-glow-accent-outer:
-    0 0 0.78em rgb(26 255 181 / 0.59),
-    0 0 0.78em rgb(26 255 181 / 0.59);
+    0 0 0.72em rgb(26 255 181 / 0.95);
   /* Tier 4 (Strong): H3, keywords, control flow (#FF83A8 -> #FF627B) */
   --br-glow-pink-outer:
-    0 0 0.72em rgb(255 98 123 / 0.82);
+    0 0 0.70em rgb(255 98 123 / 0.62);
   /* Tier 4 (Strong): H5, builtin types (#FF876D -> #FF664A) */
   --br-glow-coral-outer:
-    0 0 0.72em rgb(255 102 74 / 0.82);
+    0 0 0.70em rgb(255 102 74 / 0.62);
   /* Tier 4 (Strong): H6, numbers (#FF5266 -> #FF3745) */
   --br-glow-red-outer:
-    0 0 0.72em rgb(255 55 69 / 0.82);
+    0 0 0.70em rgb(255 55 69 / 0.62);
   /* Tier 4 (Strong): upright builtins, booleans, constants, regex (#FEF998 -> #FFEB6D) */
   --br-glow-yellow-strong-outer:
-    0 0 0.72em rgb(255 235 109 / 0.82);
+    0 0 0.70em rgb(255 235 109 / 0.62);
   /* Tier 3 (Balanced): H4, types, classes, namespaces (#FFD088 -> #FFB85F) */
   --br-glow-gold-outer:
-    0 0 0.66em rgb(255 184 95 / 0.64);
+    0 0 0.62em rgb(255 184 95 / 0.50);
   /* Tier 2 (Subtle): italic attributes, decorators, inline code (#FEF998 -> #FFEB6D) */
   --br-glow-yellow-outer:
-    0 0 0.58em rgb(255 235 109 / 0.48);
+    0 0 0.52em rgb(255 235 109 / 0.37);
   /* Tier 1 (Shimmer): operators, brackets (#55A2FF -> #4299FF) */
   --br-glow-blue-outer:
-    0 0 0.40em rgb(66 153 255 / 0.38);
+    0 0 0.38em rgb(66 153 255 / 0.26);
 
   /* Heading-scaled outer halos (restrained radius & gain for large display sizes) */
   --br-glow-h-teal-outer:
@@ -1161,25 +1159,23 @@
     --color-pink: var(--br-pink);
 
     --br-glow-teal-outer:
-      0 0 0.78em color(display-p3 0.39608 1 0.73725 / 0.53),
-      0 0 0.78em color(display-p3 0.39608 1 0.73725 / 0.53);
+      0 0 0.72em color(display-p3 0.39608 1 0.73725 / 0.95);
     --br-glow-accent-outer:
-      0 0 0.78em color(display-p3 0.10196 1 0.7098 / 0.53),
-      0 0 0.78em color(display-p3 0.10196 1 0.7098 / 0.53);
+      0 0 0.72em color(display-p3 0.10196 1 0.7098 / 0.95);
     --br-glow-pink-outer:
-      0 0 0.72em color(display-p3 1 0.38431 0.48235 / 0.76);
+      0 0 0.70em color(display-p3 1 0.38431 0.48235 / 0.62);
     --br-glow-coral-outer:
-      0 0 0.72em color(display-p3 1 0.4 0.2902 / 0.76);
+      0 0 0.70em color(display-p3 1 0.4 0.2902 / 0.62);
     --br-glow-red-outer:
-      0 0 0.72em color(display-p3 1 0.21569 0.27059 / 0.76);
+      0 0 0.70em color(display-p3 1 0.21569 0.27059 / 0.62);
     --br-glow-yellow-strong-outer:
-      0 0 0.72em color(display-p3 1 0.92157 0.42745 / 0.76);
+      0 0 0.70em color(display-p3 1 0.92157 0.42745 / 0.62);
     --br-glow-gold-outer:
-      0 0 0.66em color(display-p3 1 0.72157 0.37255 / 0.58);
+      0 0 0.62em color(display-p3 1 0.72157 0.37255 / 0.50);
     --br-glow-yellow-outer:
-      0 0 0.58em color(display-p3 1 0.92157 0.42745 / 0.44);
+      0 0 0.52em color(display-p3 1 0.92157 0.42745 / 0.37);
     --br-glow-blue-outer:
-      0 0 0.40em color(display-p3 0.25882 0.6 1 / 0.32);
+      0 0 0.38em color(display-p3 0.25882 0.6 1 / 0.26);
 
     --br-glow-h-teal-outer:
       0 0 0.55em color(display-p3 0.39608 1 0.73725 / 0.50),
